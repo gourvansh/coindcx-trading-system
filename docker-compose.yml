@@ -1,0 +1,52 @@
+# Phase 0 stubs - no default live trading
+services:
+  bot:
+    build: .
+    env_file:
+      - .env
+    environment:
+      MODE: ${MODE:-PAPER}
+      ENABLE_LIVE_ORDERS: ${ENABLE_LIVE_ORDERS:-false}
+      DATABASE_URL: ${DATABASE_URL:-postgresql+psycopg://trading:trading@postgres:5432/trading_bot}
+      REDIS_URL: ${REDIS_URL:-redis://redis:6379/0}
+    depends_on:
+      - postgres
+      - redis
+    restart: "no"
+    # Phase 0: main exits after banner; later phases keep process up
+
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: trading
+      POSTGRES_PASSWORD: trading
+      POSTGRES_DB: trading_bot
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "127.0.0.1:6379:6379"
+    restart: unless-stopped
+
+  dashboard:
+    build: .
+    command: ["python", "-c", "print('Phase 0 dashboard stub - not started')"]
+    env_file:
+      - .env
+    environment:
+      MODE: ${MODE:-PAPER}
+      ENABLE_LIVE_ORDERS: ${ENABLE_LIVE_ORDERS:-false}
+    depends_on:
+      - postgres
+      - redis
+    profiles:
+      - full
+    restart: "no"
+
+volumes:
+  pgdata:

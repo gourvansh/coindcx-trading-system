@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CoinDCX Ops Dashboard - PAPER</title>
+  <link rel="stylesheet" href="/assets/styles.css" />
+</head>
+<body>
+  <div id="app">
+    <header class="topbar">
+      <div class="brand">
+        <span class="logo">⬡</span>
+        <div>
+          <h1>Ops Dashboard</h1>
+          <p class="sub">Authoritative backends only · no strategy / risk mutation</p>
+        </div>
+      </div>
+      <div class="badges">
+        <span id="mode-badge" class="badge paper">PAPER</span>
+        <span id="live-lock-badge" class="badge lock">LIVE LOCKED</span>
+        <span id="overall-badge" class="badge unknown">…</span>
+        <span id="sse-badge" class="badge sse stale">SSE: connecting</span>
+      </div>
+      <div class="auth-box">
+        <input id="auth-token" type="password" placeholder="DASHBOARD_AUTH_TOKEN" autocomplete="off" />
+        <input id="control-token" type="password" placeholder="CONTROL token (elevated)" autocomplete="off" />
+        <button id="btn-connect" class="btn">Connect</button>
+      </div>
+    </header>
+
+    <div id="alert-banners" class="alerts"></div>
+
+    <main class="grid">
+      <section class="card span-2" id="card-health">
+        <h2>System health</h2>
+        <div id="health-body" class="kv">Loading…</div>
+      </section>
+
+      <section class="card kill-card" id="card-kill">
+        <h2>Kill switch</h2>
+        <div id="kill-body" class="kill-status">UNKNOWN</div>
+        <p id="resume-hint" class="hint">RESUME REQUIRES AUTHORIZED BACKEND ACTION</p>
+        <button id="btn-e-stop" class="btn danger big" disabled>EMERGENCY STOP</button>
+        <button id="btn-resume" class="btn warn" disabled title="Authorized resume only">Authorized resume…</button>
+      </section>
+
+      <section class="card" id="card-capital">
+        <h2>Capital</h2>
+        <div id="capital-body" class="kv">-</div>
+      </section>
+
+      <section class="card" id="card-risk">
+        <h2>Risk</h2>
+        <div id="risk-body" class="kv">-</div>
+      </section>
+
+      <section class="card span-2" id="card-positions">
+        <h2>Positions</h2>
+        <div class="table-wrap"><table id="positions-table"><thead></thead><tbody></tbody></table></div>
+      </section>
+
+      <section class="card span-2" id="card-orders">
+        <h2>Orders</h2>
+        <div class="table-wrap"><table id="orders-table"><thead></thead><tbody></tbody></table></div>
+      </section>
+
+      <section class="card span-2" id="card-signals">
+        <h2>Signals / rejects</h2>
+        <div class="table-wrap"><table id="signals-table"><thead></thead><tbody></tbody></table></div>
+      </section>
+
+      <section class="card" id="card-market">
+        <h2>Market monitor</h2>
+        <div class="table-wrap"><table id="market-table"><thead></thead><tbody></tbody></table></div>
+      </section>
+
+      <section class="card" id="card-charts">
+        <h2>Charts (ops)</h2>
+        <div id="charts-body" class="charts"></div>
+      </section>
+
+
+      <section class="card card-ai-advisory span-2" id="card-ai-advisory">
+        <h2>AI ADVISORY <span class="badge advisory">ADVISORY ONLY - NOT RISK</span></h2>
+        <p class="hint">Structured opinion. Cannot stop, resume, mutate risk, or execute.</p>
+        <div id="ai-advisory-body" class="kv ai-advisory-body">-</div>
+      </section>
+
+      <section class="card span-2" id="card-audit">
+        <h2>Audit trail</h2>
+        <div class="table-wrap"><table id="audit-table"><thead></thead><tbody></tbody></table></div>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="confirm-dialog">
+    <form method="dialog" id="confirm-form">
+      <h3 id="confirm-title">Confirm</h3>
+      <ul id="confirm-consequences"></ul>
+      <label>Reason <input id="confirm-reason" required maxlength="500" /></label>
+      <label class="check"><input type="checkbox" id="confirm-ack" /> I understand the consequences</label>
+      <label class="check resume-only hidden"><input type="checkbox" id="confirm-human-ack" /> human_ack = true</label>
+      <menu>
+        <button value="cancel" class="btn">Cancel</button>
+        <button value="cancel" id="confirm-cancel" class="btn">Cancel</button>
+        <button value="ok" id="confirm-ok" class="btn danger">Confirm</button>
+      </menu>
+    </form>
+  </dialog>
+
+  <script src="/assets/app.js"></script>
+</body>
+</html>

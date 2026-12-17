@@ -1,0 +1,38 @@
+version: 1
+disable_existing_loggers: false
+
+formatters:
+  json:
+    format: '{"time":"%(asctime)s","level":"%(levelname)s","logger":"%(name)s","msg":"%(message)s","correlation_id":"%(correlation_id)s"}'
+  plain:
+    format: "%(asctime)s %(levelname)s [%(name)s] %(message)s"
+
+filters:
+  # Redaction implemented in code later; config documents the policy
+  redact_secrets:
+    (): logging.Filter
+
+handlers:
+  console:
+    class: logging.StreamHandler
+    level: INFO
+    formatter: plain
+    stream: ext://sys.stdout
+
+root:
+  level: INFO
+  handlers: [console]
+
+loggers:
+  trading_bot:
+    level: INFO
+    propagate: true
+  trading_bot.risk:
+    level: INFO
+  trading_bot.exchange:
+    level: INFO
+    # Never enable DEBUG dumps of auth headers in production
+
+# Policy (enforced in code, not YAML):
+# - Never log COINDCX_API_SECRET, TELEGRAM_BOT_TOKEN, raw X-AUTH-* values
+# - Audit kill switch / capital protection / reconcile failures

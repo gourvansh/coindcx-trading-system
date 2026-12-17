@@ -1,0 +1,52 @@
+# Secrets / env
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets/
+**/box-secrets.json
+**/credentials*.json
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+venv/
+env/
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.hypothesis/
+
+# Data dumps / journals / local runtime
+/data/
+var/
+dumps/
+*.dump
+*.sql.gz
+logs/
+*.log
+journal/
+backups/
+
+# IDE / OS
+.idea/
+.vscode/
+*.swp
+.DS_Store
+
+# Docker local overrides
+docker-compose.override.yml
+.probe_creds.json
+
+# Local env files
+var/.env*

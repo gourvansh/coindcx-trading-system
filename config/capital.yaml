@@ -1,0 +1,50 @@
+# Capital model defaults - mirrors docs/ARCHITECTURE.md
+# Values are INR rupees unless noted as fractions.
+
+total_capital: 1000
+trading_capital: 500
+protected_floor: 500
+floor_buffer: 25
+# operational_floor = protected_floor + floor_buffer = 525
+
+risk:
+  max_risk_per_trade: 0.005      # 0.5% of trading equity
+  max_daily_loss: 0.02           # 2%
+  max_weekly_loss: 0.05          # 5%
+  max_total_drawdown: 0.10       # 10% from HWM
+  max_open_positions: 2
+  max_total_exposure: 0.50       # 50% of trading capital
+  min_rr_after_costs: 1.5
+  signal_score_threshold: 70
+  # Pause new entries after this many consecutive closed losses; review strategy/regime/execution.
+  # Never revenge trade or increase size to recover.
+  max_consecutive_losses: 3
+  consecutive_loss_cooldown: 3   # alias / cool-down length (same default)
+  max_trades_per_day: 20
+  # Minimum expected net edge after fees+slippage, as fraction of risk (R). Not absolute INR.
+  # If net_edge_r < min_net_edge_r → NO_TRADE. R:R alone is insufficient.
+  min_net_edge_r: 0.2
+  # If CoinDCX min order size would push modeled risk > max_risk_per_trade → REJECT.
+  # Never increase risk merely to satisfy exchange minimum order size.
+  reject_min_order_overrisk: true
+
+profit_protection:
+  raise_dynamic_floor_with_hwm: true
+  dynamic_floor_fraction_of_hwm_gain: 0.25
+
+forbidden:
+  - martingale
+  - revenge_sizing
+  - target_chasing
+  - stale_data_trading
+  - ai_override_of_risk
+  - inflate_risk_for_exchange_min
+
+# Phase 15 - LIVE_TINY hard caps (INR). Enforced when MODE=LIVE_TINY.
+# MODE=LIVE does not inherit these as "full live unlocked".
+live_tiny:
+  max_order_notional_inr: 100
+  max_open_notional_inr: 200
+  max_daily_notional_inr: 500
+  max_orders_per_day: 10
+  checklist_ttl_hours: 8

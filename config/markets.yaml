@@ -1,0 +1,31 @@
+# Universe defaults - Phase 0 configuration only (no live scanning)
+
+base_currency: INR
+quote_allowlist:
+  - INR
+  - USDT
+
+# Explicit allowlist empty = use scanner rules later; blacklist always applied
+pair_allowlist: []
+pair_blacklist:
+  - "*.SCAM"   # placeholder pattern note; implement in scanner later
+
+scanner:
+  min_quote_volume_24h: 1000000
+  max_spread_bps: 25
+  drop_illiquid: true
+  drop_wide_spread: true
+
+timeframes:
+  native:
+    - 1m
+    - 15m
+    - 1h
+    - 1d
+  synthesized:
+    - 3m
+    - 5m
+    - 30m
+    - 4h
+
+product_scope: spot_only
